@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assessment // HackMaze</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/viz-global.js"></script>
+    <script src="/static/game.js"></script>
+    <script src="/static/alpine.js" defer></script>
+  </head>
+
+  <body
+    x-data="gameLogic('{{ user.roll_number }}', '{{ user.full_name }}', '{{ user.department }}')"
+    x-init="init()"
+  >
+    <div
+      class="overlay overlay-start"
+      x-show="gameState === 'START'"
+      x-transition
+    >
+      <h1 class="h1-mb">Ready to Begin?</h1>
+      <p class="text-subtitle">Fullscreen Mode Required</p>
+      <button @click="enterFullscreen()" class="w-auto">Start Game</button>
+    </div>
+    <div class="overlay overlay-lock" x-show="gameState === 'LOCKED'" x-cloak>
+      <div class="overlay-icon">⚠️</div>
+      <h1 class="h1-mb">Focus Lost</h1>
+      <p class="text-subtitle">Please return to the game window</p>
+      <button @click="resumeGame()" class="btn-ghost w-auto">
+        Resume Session
+      </button>
+    </div>
+
+    <main
+      class="container-wide"
+      x-show="gameState !== 'START'"
+      :class="{'blur-effect': gameState === 'LOCKED'}"
+      x-cloak
+    >
+      <header class="hud-bar">
+        <div class="hud-flex">
+          <button @click="quitGame()" class="btn-xs btn-danger">⊗ Quit</button>
+          <div class="hud-user-info">
+            <span class="text-primary-name" x-text="userName"></span>
+            <span class="text-muted-inline"
+              >(<span x-text="userDept"></span>
+              <span class="text-mono-small" x-text="userRoll"></span>)</span
+            >
+          </div>
+        </div>
+        <div class="hud-flex-right">
+          <div>
+            <span class="text-muted-loc">LOC:</span>
+            <span class="text-room-id" x-text="roomID"></span>
+          </div>
+          <div>
+            <span class="timer-display" x-text="timerDisplay"></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="game-split">
+        <section class="game-map">
+          <div class="map-overlay">
+            <span class="badge badge-dark">LIVE TOPOLOGY</span>
+          </div>
+          <div id="viz-container"></div>
+        </section>
+        <section class="game-terminal">
+          <div>
+            <div class="flex-between flex-align-start mb-1">
+              <div>
+                <h2 x-text="roomTitle" class="room-title"></h2>
+              </div>
+              <span x-show="isSolved" class="badge badge-success badge-margin"
+                >✓ CLEARED</span
+              >
+            </div>
+            <div class="question-box" x-show="!isSolved">
+              <p class="question-text" x-text="question"></p>
+            </div>
+
+            <div x-show="!doorsOpen" class="input-section">
+              <input
+                type="text"
+                x-model="answer"
+                @keyup.enter="submit()"
+                placeholder="Enter answer..."
+                autocomplete="off"
+                class="font-mono"
+              />
+              <div class="button-group">
+                <button
+                  x-show="canBacktrack"
+                  @click="backtrack()"
+                  class="btn-secondary"
+                >
+                  ← Backtrack
+                </button>
+                <button
+                  @click="submit()"
+                  :disabled="processing"
+                  x-text="processing ? '...' : 'Submit'"
+                ></button>
+              </div>
+            </div>
+
+            <div x-show="doorsOpen" x-cloak class="doors-section">
+              <div class="solved-box" x-show="isSolved">
+                <p class="text-success font-bold m-0">✓ Available Pathways</p>
+              </div>
+              <div class="door-grid">
+                <template x-for="(door, index) in doors">
+                  <div class="door-card" @click="move(index)">
+                    <div>
+                      <div
+                        class="door-sub"
+                        x-text="door.to"
+                      ></div>
+                      <div class="door-label" x-text="door.label"></div>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                  </div>
+                </template>
+              </div>
+              <div x-show="canBacktrack" class="text-center mt-1-5">
+                <button @click="backtrack()" class="btn-text">
+                  ← Return to Previous
+                </button>
+              </div>
+            </div>
+            <p class="error-msg mt-1-5" x-show="msg" x-text="msg" x-cloak></p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

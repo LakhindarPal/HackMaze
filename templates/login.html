@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HackMaze - Login</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <main class="container login-container">
+      <section class="login-banner">
+        <img src="/static/banner.png" alt="HackMaze Banner" />
+      </section>
+      <section class="login-form">
+        <header class="text-center">
+          <h1>HackMaze</h1>
+          <p class="text-muted-small">
+            Navigate through the maze and unlock your potential
+          </p>
+        </header>
+        <form method="POST">
+          {% if error %}
+          <div class="error-msg">
+            <span>⚠️</span>
+            <span>{{ error }}</span>
+          </div>
+        {% endif %}
+
+        <label for="roll_number">Roll Number</label>
+        <input
+          type="text"
+          name="roll_number"
+          id="roll_number"
+          placeholder="Enter your roll number"
+          required
+          autocomplete="off"
+          autofocus
+        />
+
+        <label for="full_name">Full Name</label>
+        <input
+          type="text"
+          name="full_name"
+          id="full_name"
+          placeholder="Enter your full name"
+          required
+          autocomplete="off"
+        />
+
+        <label for="department">Department</label>
+        <select name="department" id="department">
+          <option value="AIML">AIML</option>
+          <option value="APC">APC</option>
+          <option value="CE">CE</option>
+          <option value="CSD">CSD</option>
+          <option value="CSE">CSE</option>
+          <option value="Cyber Security">Cyber Security</option>
+          <option value="DS">DS</option>
+          <option value="ECE">ECE</option>
+          <option value="EE">EE</option>
+          <option value="IT">IT</option>
+          <option value="MBA">MBA</option>
+          <option value="MCA" selected>MCA</option>
+          <option value="Other *">Other *</option>
+        </select>
+
+        <button type="submit">Start Challenge</button>
+      </form>
+      <div class="text-center mt-login">
+        <small class="text-muted"
+          >System Status:
+          <span class="text-success-inline">✓ Online</span></small
+        >
+      </div>
+      </section>
+    </main>
+  </body>
+</html>

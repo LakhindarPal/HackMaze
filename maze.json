@@ -1,0 +1,658 @@
+{
+  "start_node": "R0",
+  "finish_node": "HOME",
+  "rooms": {
+    "R0": {
+      "title": "Entry",
+      "pool": [{ "q": "2^3+(5*12)+6/3-1?", "a": "69" }],
+      "doors": [
+        { "to": "R1", "label": "Sequence 1" },
+        { "to": "R2", "label": "Sequence 2" },
+        { "to": "R3", "label": "Sequence 3" }
+      ]
+    },
+    "R1": {
+      "title": "Sequence",
+      "pool": [
+        { "q": "8, 13, 21, 34, 55, ___", "a": "89" },
+        { "q": "2, 7, 9, 16, 25, ___", "a": "41" },
+        { "q": "4, 9, 13, 22, 35, ___", "a": "57" },
+        { "q": "6, 10, 16, 26, 42, ___", "a": "68" },
+        { "q": "7, 11, 18, 29, 47, ___", "a": "76" }
+      ],
+      "doors": [
+        { "to": "R4", "label": "Formulae" },
+        { "to": "R7", "label": "Sequence" }
+      ]
+    },
+    "R2": {
+      "title": "Sequence",
+      "pool": [
+        { "q": "2, 5, 9, 14, 20, ___", "a": "27" },
+        { "q": "30, 25, 21, 18, 16, ___", "a": "15" },
+        { "q": "3, 7, 12, 18, 25, ___", "a": "33" },
+        { "q": "100, 90, 81, 73, 66, ___", "a": "60" },
+        { "q": "50, 45, 41, 38, 36, ___", "a": "35" }
+      ],
+      "doors": [
+        { "to": "R8", "label": "Odd One" },
+        { "to": "R10", "label": "Dice" }
+      ]
+    },
+    "R3": {
+      "title": "Sequence",
+      "pool": [
+        { "q": "2, 5, 10, 17, 26, ___", "a": "37" },
+        { "q": "0, 3, 8, 15, 24, ___", "a": "35" },
+        { "q": "1, 4, 2, 9, 3, 16, 4, ___", "a": "25" },
+        { "q": "3, 10, 29, 66, ___", "a": "127" }
+      ],
+      "doors": [
+        { "to": "R9", "label": "Percent" },
+        { "to": "R11", "label": "Coins" }
+      ]
+    },
+    "R4": {
+      "title": "Formulae",
+      "pool": [
+        { "q": "What is the chemical formula of water?", "a": "H2O" },
+        { "q": "What is the chemical symbol for gold?", "a": "Au" },
+        { "q": "What is the chemical symbol for silver?", "a": "Ag" },
+        { "q": "What is the chemical symbol for iron?", "a": "Fe" }
+      ],
+      "doors": [
+        { "to": "R5", "label": "Chemistry" },
+        { "to": "R13", "label": "India GK" }
+      ]
+    },
+    "R5": {
+      "title": "Chemistry",
+      "pool": [
+        { "q": "Which element is used in pencil lead?", "a": "Graphite" },
+        {
+          "q": "What is the hardest natural substance on Earth?",
+          "a": "Diamond"
+        },
+        { "q": "Which metal is liquid at room temperature?", "a": "Mercury" },
+        {
+          "q": "What is the most abundant gas in Earth's atmosphere?",
+          "a": "Nitrogen"
+        },
+        {
+          "q": "Which metal is the best conductor of electricity?",
+          "a": "Silver"
+        }
+      ],
+      "doors": [
+        { "to": "R6", "label": "Biology" },
+        { "to": "R25", "label": "GK Forms" }
+      ]
+    },
+    "R6": {
+      "title": "Biology",
+      "pool": [
+        { "q": "What is the powerhouse of the cell?", "a": "Mitochondria" },
+        {
+          "q": "What is the normal human body temperature in Celsius?",
+          "a": "37"
+        },
+        {
+          "q": "What is the process by which plants make food?",
+          "a": "Photosynthesis"
+        }
+      ],
+      "doors": [
+        { "to": "R13", "label": "India GK" },
+        { "to": "R14", "label": "World GK" }
+      ]
+    },
+    "R7": {
+      "title": "Sequence",
+      "pool": [
+        { "q": "2, 12, 1112, 3112, ?", "a": "132112" },
+        { "q": "3, 13, 1113, 3113, ?", "a": "132113" },
+        { "q": "4, 14, 1114, 3114, ?", "a": "142114" },
+        { "q": "1, 11, 21, 1211, 111221, ?", "a": "312211" },
+        { "q": "5, 15, 1115, 3115, ?", "a": "152115" }
+      ],
+      "doors": [
+        { "to": "R8", "label": "Odd One" },
+        { "to": "R15", "label": "Ratio" }
+      ]
+    },
+    "R8": {
+      "title": "Odd-One",
+      "pool": [
+        { "q": "4, 9, 16, 25, 27", "a": "27" },
+        { "q": "2, 3, 5, 7, 11, 15", "a": "15" },
+        { "q": "8, 27, 64, 100, 125", "a": "100" },
+        { "q": "64, 81, 100, 121, 144", "a": "100" },
+        { "q": "32, 64, 128, 192, 256", "a": "192" }
+      ],
+      "doors": [
+        { "to": "R9", "label": "Percent" },
+        { "to": "R16", "label": "HCF" }
+      ]
+    },
+    "R9": {
+      "title": "Percentage",
+      "pool": [
+        {
+          "q": "If 20% of a number is 60, what is 40% of that number?",
+          "a": "120"
+        },
+        {
+          "q": "If 25% of a number is 40, what is 200% of that number?",
+          "a": "320"
+        },
+        { "q": "45 is 9% of what number?", "a": "500" },
+        { "q": "What is 75% of 40% of 200?", "a": "60" },
+        { "q": "60 is 20% of what number?", "a": "300" }
+      ],
+      "doors": [
+        { "to": "R17", "label": "LCM" },
+        { "to": "R18", "label": "Riddles" }
+      ]
+    },
+    "R10": {
+      "title": "Dice",
+      "pool": [
+        {
+          "q": "Two dice are thrown. What is the probability that the sum is greater than 7?",
+          "a": "5/12"
+        },
+        {
+          "q": "Two dice are thrown. What is the probability that the sum is less than 9?",
+          "a": "2/3"
+        },
+        {
+          "q": "Two dice are thrown. What is the probability that the sum is prime?",
+          "a": "5/12"
+        },
+        {
+          "q": "Two dice are thrown. What is the probability that the sum is nonprime?",
+          "a": "7/12"
+        },
+        {
+          "q": "Two dice are thrown. What is the probability of getting same number on both dice?",
+          "a": "1/6"
+        }
+      ],
+      "doors": [
+        { "to": "R11", "label": "Coins" },
+        { "to": "R12", "label": "Cards" }
+      ]
+    },
+    "R11": {
+      "title": "Coins",
+      "pool": [
+        {
+          "q": "Two coins are tossed. What is the probability of getting two heads?",
+          "a": "1/4"
+        },
+        {
+          "q": "Two coins are tossed. What is the probability of getting two tails?",
+          "a": "1/4"
+        },
+        {
+          "q": "Two coins are tossed. What is the probability of getting one head and one tail?",
+          "a": "1/2"
+        },
+        {
+          "q": "Two coins are tossed. What is the probability of getting at least one head?",
+          "a": "3/4"
+        },
+        {
+          "q": "Two coins are tossed. What is the probability of getting at least one tail?",
+          "a": "3/4"
+        }
+      ],
+      "doors": [
+        { "to": "R12", "label": "Cards" },
+        { "to": "R22", "label": "Combinations" }
+      ]
+    },
+    "R12": {
+      "title": "Cards",
+      "pool": [
+        {
+          "q": "A card is drawn from a pack of 52 cards. What is the probability of getting a king?",
+          "a": "1/13"
+        },
+        {
+          "q": "A card is drawn from a pack of 52 cards. What is the probability of getting a queen?",
+          "a": "1/13"
+        },
+        {
+          "q": "A card is drawn from a pack of 52 cards. What is the probability of getting a white card?",
+          "a": "0"
+        },
+        {
+          "q": "A card is drawn from a pack of 52 cards. What is the probability of getting a green card?",
+          "a": "0"
+        },
+        {
+          "q": "A card is drawn from a pack of 52 cards. What is the probability of getting a face card?",
+          "a": "3/13"
+        }
+      ],
+      "doors": [
+        { "to": "R10", "label": "Dice (Back)" },
+        { "to": "R22", "label": "Combinations" }
+      ]
+    },
+    "R13": {
+      "title": "India GK",
+      "pool": [
+        {
+          "q": "Who was the first Indian woman to win a Nobel Prize?",
+          "a": "Mother Teresa"
+        },
+        {
+          "q": "Which is the highest civilian award in India?",
+          "a": "Bharat Ratna"
+        },
+        { "q": "What is the national song of India?", "a": "Vande Mataram" },
+        {
+          "q": "Who was the first Indian to win a Nobel Prize?",
+          "a": "Rabindranath Tagore"
+        }
+      ],
+      "doors": [
+        { "to": "R14", "label": "World GK" },
+        { "to": "R15", "label": "Ratio" }
+      ]
+    },
+    "R14": {
+      "title": "World GK",
+      "pool": [
+        { "q": "What is the longest river in world?", "a": "Nile" },
+        { "q": "What is the largest continent in world?", "a": "Asia" },
+        { "q": "What is the largest hot desert in world?", "a": "Sahara" },
+        { "q": "What is the largest ocean in world?", "a": "Pacific" }
+      ],
+      "doors": [
+        { "to": "R25", "label": "GK Forms" },
+        { "to": "R26", "label": "CS Terms" }
+      ]
+    },
+    "R15": {
+      "title": "Ratio",
+      "pool": [
+        { "q": "If x : y = 3 : 4, find (x + y) : x", "a": "7/3" },
+        { "q": "If a : b = 5 : 7, find (a + b) : b", "a": "12/7" },
+        { "q": "If a : b = 2:7, find (a + b) : ( b - a)", "a": "9/5 " },
+        { "q": "If m : n = 2 : 9, find (m + n) : (n - m)", "a": "11/7" },
+        { "q": "If a : b = 3 : 5 and b : c = 10 : 13, find a : c", "a": "6/13" }
+      ],
+      "doors": [
+        { "to": "R16", "label": "HCF" },
+        { "to": "R17", "label": "LCM" }
+      ]
+    },
+    "R16": {
+      "title": "HCF",
+      "pool": [
+        { "q": "HCF of three consecutive even numbers?", "a": "2" },
+        { "q": "HCF of two consecutive odd numbers?", "a": "1" },
+        { "q": "HCF of two prime numbers?", "a": "1" },
+        { "q": "HCF of two even numbers?", "a": "2" },
+        { "q": "HCF of two consecutive natural numbers?", "a": "1" }
+      ],
+      "doors": [
+        { "to": "R17", "label": "LCM" },
+        { "to": "R18", "label": "Riddles" }
+      ]
+    },
+    "R17": {
+      "title": "LCM",
+      "pool": [
+        {
+          "q": "Remainder when product of two numbers is divided by their LCM?",
+          "a": "0"
+        },
+        {
+          "q": "The LCM of two co-prime numbers is 221. The HCF is?",
+          "a": "1"
+        },
+        { "q": "LCM of 0 and a number?", "a": "0" },
+        { "q": "LCM of the first two prime numbers?", "a": "6" },
+        { "q": "LCM of first two consecutive natural numbers?", "a": "2" }
+      ],
+      "doors": [
+        { "to": "R18", "label": "Riddles" },
+        { "to": "R19", "label": "Riddles 2" }
+      ]
+    },
+    "R18": {
+      "title": "Riddles",
+      "pool": [
+        {
+          "q": "A man has 6 daughters, and each daughter has one brother. How many children does the man have in total?",
+          "a": "7"
+        },
+        {
+          "q": "You have a basket that is 2 feet wide, 2 feet long, and 2 feet deep. How many eggs can you put in this empty basket?",
+          "a": "1"
+        },
+        {
+          "q": "How many times can you subtract the number 10 from the number 100?",
+          "a": "1"
+        },
+        {
+          "q": "Some months have 31 days; others have 30 days. How many months have 28 days?",
+          "a": "12"
+        },
+        {
+          "q": "What is the number that when you add 10 to it, the result is the same as when you subtract 10 from it?",
+          "a": "0"
+        }
+      ],
+      "doors": [
+        { "to": "R19", "label": "Riddles 2" },
+        { "to": "R20", "label": "Matrix" }
+      ]
+    },
+    "R19": {
+      "title": "Riddles 2",
+      "pool": [
+        {
+          "q": "I am a three-digit number. The sum of my digits is 18. The tens digit is 4 more than the ones digit. The hundreds digit is 2 less than the tens digit. What number am I?",
+          "a": "684"
+        },
+        {
+          "q": "I am a three-digit number. The sum of my digits is 15. The tens digit is twice the ones digit. The hundreds digit is 3 more than the tens digit. What number am I?",
+          "a": "753"
+        },
+        {
+          "q": "I am a number between 50 and 100. When divided by 4, 6, and 9, I leave a remainder of 1 each time. What number am I?",
+          "a": "73"
+        },
+        {
+          "q": "The difference between a two-digit number and the number formed by reversing its digits is 27. The sum of its digits is 11. What is the number?",
+          "a": "74"
+        },
+        {
+          "q": "I am a number between 100 and 200.When divided by 6, 8, and 10, I leave a remainder of 2 each time. What number am I?",
+          "a": "122"
+        }
+      ],
+      "doors": [
+        { "to": "R20", "label": "Matrix" },
+        { "to": "R21", "label": "Encode" }
+      ]
+    },
+    "R20": {
+      "title": "Matrix",
+      "pool": [
+        { "q": "If A is a 2x2 zero matrix, what is det(A)?", "a": "0" },
+        { "q": "If A is a 3x3 identity matrix, what is det(A)?", "a": "1" },
+        {
+          "q": "If A is a 2x2 matrix with det(A) = 5, what is det(2A)?",
+          "a": "20"
+        },
+        {
+          "q": "If matrix A(2x3) and matrix B(3x4), how many elements are in matrix AxB?",
+          "a": "8"
+        },
+        {
+          "q": "If A is a 2x2 matrix with det(A) = 4, what is det(3A)?",
+          "a": "36"
+        }
+      ],
+      "doors": [
+        { "to": "R21", "label": "Encode" },
+        { "to": "R23", "label": "CS Basics" }
+      ]
+    },
+    "R21": {
+      "title": "Encode",
+      "pool": [
+        {
+          "q": "If ROSE is encoded as IXQU, and LOVE is encoded as IXPM, how do you encode DANCE?",
+          "a": "JIROF"
+        },
+        {
+          "q": "If ROSE is encoded as IVQS, how do you encode FRIEND?",
+          "a": "JSILTG"
+        },
+        { "q": "If LOVE is 12-15-22-05, what is ROSE?", "a": "18-15-19-05" },
+        {
+          "q": "If LOVE is encoded as IXPM, how do you encode PARTNER?",
+          "a": "YKSXUCQ"
+        },
+        {
+          "q": "In this system: LOVE = 555-666-888-33 DANCE = 3-2-66-222-33, How do you encode ROSE?",
+          "a": "777-666-7777-33"
+        }
+      ],
+      "doors": [
+        { "to": "R22", "label": "Combinations" },
+        { "to": "R23", "label": "CS Basics" }
+      ]
+    },
+    "R22": {
+      "title": "Combinations",
+      "pool": [
+        {
+          "q": "In how many ways can 5 people stand in a row if 2 of them refuse to stand next to each other??",
+          "a": "72"
+        },
+        {
+          "q": "Out of 6 men and 4 women, how many committees of 5 can be formed if the committee must contain at least 4 women?",
+          "a": "6"
+        },
+        {
+          "q": "In a room, every person shakes hands with everyone else. If there were a total of 66 handshakes, how many people were in the room?",
+          "a": "12"
+        },
+        {
+          "q": "In how many ways can 6 people be seated at a round table if 2 specific people must always sit opposite each other?",
+          "a": "24"
+        },
+        {
+          "q": "How many distinct words can be formed using all the letters of the word 'SUCCESS' such that the two 'C's are together but the three 'S's are not all together?",
+          "a": "96"
+        }
+      ],
+      "doors": [
+        { "to": "R23", "label": "CS Basics" },
+        { "to": "R24", "label": "Boolean" }
+      ]
+    },
+    "R23": {
+      "title": "CS Basics",
+      "pool": [
+        {
+          "q": "The memory that exists inside the CPU chip to hold instructions temporarily is called?",
+          "a": "Register"
+        },
+        {
+          "q": "The permanent unique number assigned to every network interface card is called?",
+          "a": "MAC address"
+        },
+        {
+          "q": "The component that translates human-readable domain names into IP addresses is called?",
+          "a": "DNS"
+        },
+        {
+          "q": "The memory that stores frequently used instructions to speed up processing is called?",
+          "a": "Cache"
+        },
+        {
+          "q": "The part of the CPU that directs and coordinates all operations is called?",
+          "a": "Control Unit"
+        }
+      ],
+      "doors": [
+        { "to": "R24", "label": "Boolean" },
+        { "to": "R26", "label": "CS Terms" }
+      ]
+    },
+    "R24": {
+      "title": "Boolean",
+      "pool": [
+        { "q": "What is the dual of the Boolean constant 1?", "a": "0" },
+        { "q": "What is the result of the logic operation A⊕A?", "a": "0" },
+        { "q": "What is the numeric result of the expression A+A′", "a": "1" },
+        { "q": "What is the dual of the expression X+Y?", "a": "X.Y" },
+        { "q": "What is the numeric result of the expression A ⋅ A′", "a": "0" }
+      ],
+      "doors": [
+        { "to": "R27", "label": "Number Sys" },
+        { "to": "R28", "label": "C Arrays" }
+      ]
+    },
+    "R25": {
+      "title": "GK Forms",
+      "pool": [
+        {
+          "q": "What is the full form of ISRO?",
+          "a": "Indian Space Research Organisation"
+        },
+        {
+          "q": "What is the full form of DRDO?",
+          "a": "Defence Research and Development Organisation"
+        },
+        {
+          "q": "What is the full form of SEBI?",
+          "a": "Securities and Exchange Board of India"
+        },
+        {
+          "q": "What is the full form of UPSC?",
+          "a": "Union Public Service Commission"
+        },
+        {
+          "q": "What is the full form of UIDAI?",
+          "a": "Unique Identification Authority of India"
+        }
+      ],
+      "doors": [
+        { "to": "R26", "label": "CS Terms" },
+        { "to": "R13", "label": "Back to GK" }
+      ]
+    },
+    "R26": {
+      "title": "CS Terms",
+      "pool": [
+        {
+          "q": "What is the full form of EPROM?",
+          "a": "Erasable Programmable Read Only Memory"
+        },
+        {
+          "q": "What is the full form of HTTPS?",
+          "a": "HyperText Transfer Protocol Secure"
+        },
+        {
+          "q": "What is the full form of BIOS?",
+          "a": "Basic Input Output System"
+        },
+        {
+          "q": "What is the full form of URL?",
+          "a": "Uniform Resource Locator"
+        },
+        {
+          "q": "What is the full form of TCP?",
+          "a": "Transmission Control Protocol"
+        }
+      ],
+      "doors": [
+        { "to": "R27", "label": "Number Sys" },
+        { "to": "R23", "label": "CS Basics (Back)" }
+      ]
+    },
+    "R27": {
+      "title": "Number Sys",
+      "pool": [
+        { "q": "Convert (2F.8)₁₆ to decimal.", "a": "47.5" },
+        { "q": "Find (10101)₂ + (11111)₂", "a": "110100₂" },
+        { "q": "Convert (101101.101)₂ to decimal", "a": "45.625" },
+        { "q": "(FF)₁₆ equals which binary number?", "a": "11111111" },
+        { "q": "Convert (ABC)₁₆ to decimal", "a": "2748" }
+      ],
+      "doors": [
+        { "to": "R28", "label": "C Arrays" },
+        { "to": "R29", "label": "C Strings" }
+      ]
+    },
+    "R28": {
+      "title": "C Arrays",
+      "pool": [
+        { "q": "int a[3]={1,2,3}; printf(\"%d\", a==&a[0]);", "a": "1" },
+        { "q": "int i; for(i=0;i<3;i++); printf(\"%d\", i);", "a": "3" },
+        {
+          "q": "int a[] = {5,10,15}; printf(\"%d\", sizeof(a)/sizeof(a[0]));",
+          "a": "3"
+        },
+        { "q": "int a[3] = {1,2,3}; printf(\"%d\", *(a+1));", "a": "2" },
+        { "q": "int a[5] = {0}; printf(\"%d\", a[3]);", "a": "0" }
+      ],
+      "doors": [
+        { "to": "R29", "label": "C Strings" },
+        { "to": "R30", "label": "C Pointers" }
+      ]
+    },
+    "R29": {
+      "title": "C Strings",
+      "pool": [
+        { "q": "char s[] = \"Hello\"; printf(\"%d\", sizeof(s));", "a": "6" },
+        { "q": "char s[] = \"ABC\"; printf(\"%d\", s[3]);", "a": "0" },
+        { "q": "char s[5] = \"Hi\"; printf(\"%d\", sizeof(s));", "a": "5" },
+        { "q": "char *s = \"Hello\"; printf(\"%c\", *(s+1));", "a": "e" },
+        { "q": "char *s = \"Hello\"; printf(\"%d\", sizeof(s));", "a": "8" },
+        { "q": "char s[] = \"Hello\"; printf(\"%d\", s == &s[0]);", "a": "1" },
+        { "q": "char s[] = \"ABC\"; printf(\"%c\", *s + 1);", "a": "B" },
+        { "q": "char s[] = \"ABC\"; printf(\"%s\", s+1);", "a": "BC" },
+        {
+          "q": "char s[] = \"Hello\"; printf(\"%c\", *(s + strlen(s) - 1));",
+          "a": "o"
+        },
+        {
+          "q": "char *s = \"Hello\"; printf(\"%c\", s[strlen(s)]);",
+          "a": "\\0"
+        }
+      ],
+      "doors": [
+        { "to": "R30", "label": "C Pointers" },
+        { "to": "R31", "label": "C Ops" }
+      ]
+    },
+    "R30": {
+      "title": "C Pointers",
+      "pool": [
+        { "q": "int a=10, *p=&a, **q=&p; printf('%d', **q);", "a": "10" },
+        {
+          "q": "int a[3]={10,20,30}; int *p=a; printf('%d', *(p+2));",
+          "a": "30"
+        },
+        {
+          "q": "int a=5; int *p=&a; printf('%d', sizeof(p) == sizeof(&a));",
+          "a": "1"
+        },
+        { "q": "int a[5]; printf('%d', &a[2] - &a[0]);", "a": "2" },
+        { "q": "int a=10; int *p=&a; printf('%d', (*p)++);", "a": "10" }
+      ],
+      "doors": [
+        { "to": "R31", "label": "C Ops" },
+        { "to": "HOME", "label": "Next" }
+      ]
+    },
+    "R31": {
+      "title": "C Ops",
+      "pool": [
+        { "q": "int a = 10; printf(\"%d\", printf(\"Hi\"));", "a": "2" },
+        { "q": "What is the output of printf(\"%d\", 5/2);", "a": "2" },
+        { "q": "What is the output of printf(\"%f\", 5/2);", "a": "0.000000" },
+        { "q": "What is the output of printf(\"%c\", 66);", "a": "B" },
+        { "q": "printf(\"%d\", 10 > 5);", "a": "1" },
+        { "q": "printf(\"%d\", 5 & 3);", "a": "1" }
+      ],
+      "doors": [{ "to": "HOME", "label": "Complete" }]
+    },
+    "HOME": {
+      "title": "Home",
+      "pool": [],
+      "doors": []
+    }
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/dashboard.js"></script>
+    <script src="/static/alpine.js" defer></script>
+  </head>
+  <body class="admin-mode" x-data="adminPanel()" x-init="init()">
+    <main class="dashboard-grid">
+      <section class="stats-row">
+        <article class="stat-card">
+          <div class="stat-val" x-text="stats.total">0</div>
+          <div class="stat-label">Total</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-val text-primary" x-text="stats.active">0</div>
+          <div class="stat-label">Active</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-val" x-text="stats.waiting">0</div>
+          <div class="stat-label">Waiting</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-val text-success" x-text="stats.completed">0</div>
+          <div class="stat-label">Completed</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-val text-danger" x-text="stats.quitted">0</div>
+          <div class="stat-label">Quitted</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-val text-warning" x-text="stats.timesup">0</div>
+          <div class="stat-label">TimeUp</div>
+        </article>
+      </section>
+      <section class="panel">
+        <header class="panel-head">
+          <div class="flex-between">
+            <span>Live Leaderboard</span>
+            <span class="badge badge-success"
+              ><span class="live-dot"></span>Syncing</span
+            >
+          </div>
+        </header>
+        <div class="scroll-area">
+          <table>
+            <thead>
+              <tr>
+                <th class="rank-col">#</th>
+                <th>Roll Number</th>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>Current</th>
+                <th>Distance</th>
+                <th>Attempts (W/T)</th>
+                <th>Status</th>
+                <th>Warnings</th>
+                <th class="time-col">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="(user, index) in leaderboard" :key="user.roll">
+                <tr :class="user.status === 'WAITING' ? 'dimmed' : ''">
+                  <td x-text="index + 1" :class="'rank-' + (index + 1)"></td>
+                  <td x-text="user.roll" class="text-white font-medium"></td>
+                  <td x-text="user.name" class="text-white font-medium"></td>
+                  <td x-text="user.dept" class="text-sm"></td>
+                  <td x-text="user.room" class="font-mono text-sm"></td>
+                  <td x-text="user.distance"></td>
+                  <td>
+                    <span class="text-danger" x-text="user.wrong"></span>
+                    <span class="text-muted">/</span>
+                    <span class="text-white" x-text="user.total"></span>
+                  </td>
+                  <td>
+                    <span
+                      class="badge"
+                      :class="{
+                        'badge-success': user.status === 'COMPLETED',
+                        'badge-waiting': user.status === 'WAITING',
+                        'badge-dark': user.status === 'ACTIVE',
+                        'badge-danger': user.status === 'QUITTED' || user.status === 'TIMESUP'
+                      }"
+                      x-text="user.status"
+                    ></span>
+                  </td>
+                  <td>
+                    <span
+                      x-show="user.breaches > 0"
+                      class="badge badge-danger"
+                      x-text="user.breaches"
+                    ></span>
+                    <span x-show="user.breaches === 0" class="link-muted"
+                      >-</span
+                    >
+                  </td>
+                  <td x-text="user.time_str" class="time-col"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <header class="panel-head"><span>Distribution</span></header>
+        <div class="scroll-area p-area">
+          <template x-for="room in heatmapData" :key="room.name">
+            <div class="heatmap-item">
+              <div class="heatmap-info">
+                <span x-text="room.name" class="link-muted"></span>
+                <span x-text="room.count" class="font-bold text-white"></span>
+              </div>
+              <div class="heatmap-bar-bg">
+                <div
+                  class="heatmap-bar-fill"
+                  :style="`--room-percent: ${room.percent}%; --room-color: ${room.color};`"
+                ></div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

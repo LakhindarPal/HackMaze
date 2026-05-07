@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Result - HackMaze</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body class="result-page">
+    {% set rooms_solved = user.solved_rooms.split(',')|length if user.solved_rooms else 0 %}
+    <main class="results-shell">
+      <section class="results-panel">
+        <header class="results-header">
+          <p class="results-overline">HackMaze</p>
+          <h1>Game Results</h1>
+          <p class="results-subtitle">Performance summary for {{ user.full_name }}</p>
+          <span
+            class="result-status {% if user.status == 'COMPLETED' %}status-success{% elif user.status == 'TIMESUP' %}status-warning{% else %}status-danger{% endif %}"
+          >
+            {% if user.status == "COMPLETED" %}
+              Completed
+            {% elif user.status == "TIMESUP" %}
+              Time Up
+            {% else %}
+              Quit
+            {% endif %}
+          </span>
+        </header>
+
+        <div class="results-grid">
+          <article class="result-box result-highlight">
+            <p class="result-label">Time Taken</p>
+            <p class="result-number">{{ user.get_time_taken() }}</p>
+          </article>
+
+          <article class="result-box">
+            <p class="result-label">Rooms Solved</p>
+            <p class="result-number">{{ rooms_solved }}</p>
+          </article>
+
+          <article class="result-box">
+            <p class="result-label">Wrong Attempts</p>
+            <p class="result-number">{{ user.wrong_count }}</p>
+          </article>
+
+          <article class="result-box">
+            <p class="result-label">Security Breaches</p>
+            <p class="result-number">{{ user.breach_count }}</p>
+          </article>
+        </div>
+
+        <section class="student-card">
+          <h2>Student Details</h2>
+          <div class="student-grid">
+            <div>
+              <p class="student-key">Full Name</p>
+              <p class="student-val">{{ user.full_name }}</p>
+            </div>
+            <div>
+              <p class="student-key">Roll Number</p>
+              <p class="student-val">{{ user.roll_number }}</p>
+            </div>
+            <div>
+              <p class="student-key">Department</p>
+              <p class="student-val">{{ user.department }}</p>
+            </div>
+            <div>
+              <p class="student-key">Result Date</p>
+              <p class="student-val">{{ user.finished_at.strftime('%d %b %Y') }}</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

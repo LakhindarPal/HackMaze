@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Access - HackMaze</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="text-center">
+        <h2>🔐 System Administration</h2>
+        <p class="text-muted-sec">Authorized personnel only</p>
+      </header>
+      <form method="POST">
+        <label for="password">Master Key</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          placeholder="Enter master key"
+          required
+          autofocus
+        />
+        <button type="submit">Access Dashboard</button>
+      </form>
+      <div class="text-center mt-2">
+        <a href="/" class="link-muted">← Return to Student Login</a>
+      </div>
+    </main>
+  </body>
+</html>
